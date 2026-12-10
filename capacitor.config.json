@@ -1,0 +1,7 @@
+{
+  "appId": "com.buono.homepokertimer",
+  "appName": "お家でポーカータイマー",
+  "webDir": "www",
+  "ios": { "contentInset": "never", "backgroundColor": "#03111d", "scrollEnabled": false },
+  "plugins": { "LocalNotifications": { "presentationOptions": [] } }
+}
