@@ -22,15 +22,12 @@ jobs:
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
           echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8
-      - name: アーカイブ（署名は自動）
+      - name: アーカイブ（署名は書き出し時にクラウドで行う）
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ env.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }} \
-            DEVELOPMENT_TEAM=${{ env.APPLE_TEAM_ID }} CODE_SIGN_STYLE=Automatic \
+            DEVELOPMENT_TEAM=${{ env.APPLE_TEAM_ID }} \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             archive
       - name: App Store Connect へアップロード
