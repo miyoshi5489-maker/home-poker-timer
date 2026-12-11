@@ -1,9 +1,13 @@
 # Home Poker Timer：App Store Connect へ自動で組み立て・提出する
-# 必要なシークレット：APPLE_TEAM_ID / ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8
+# 必要なシークレット：ASC_KEY_P8（App Store Connect APIの鍵ファイルの中身）だけ
 name: iOS build & upload
 # 鍵（シークレット）を登録するまでは手動実行のみ
 on:
   workflow_dispatch:
+env:
+  APPLE_TEAM_ID: 45HUT6CT6V
+  ASC_KEY_ID: 9KWXPTA4U4
+  ASC_ISSUER_ID: 396411c6-3102-446c-882c-37e925e90f1f
 jobs:
   build:
     runs-on: macos-latest
@@ -17,24 +21,24 @@ jobs:
       - name: App Store Connect の鍵を置く
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
-          echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
+          echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8
       - name: アーカイブ（署名は自動）
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
             -allowProvisioningUpdates \
-            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} \
-            DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} CODE_SIGN_STYLE=Automatic \
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8 \
+            -authenticationKeyID ${{ env.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }} \
+            DEVELOPMENT_TEAM=${{ env.APPLE_TEAM_ID }} CODE_SIGN_STYLE=Automatic \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             archive
       - name: App Store Connect へアップロード
         run: |
-          sed -i '' "s/__TEAM_ID__/${{ secrets.APPLE_TEAM_ID }}/" ios/export/ExportOptions.plist
+          sed -i '' "s/__TEAM_ID__/${{ env.APPLE_TEAM_ID }}/" ios/export/ExportOptions.plist
           xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive \
             -exportOptionsPlist ios/export/ExportOptions.plist -exportPath $RUNNER_TEMP/export \
             -allowProvisioningUpdates \
-            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }}
+            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${{ env.ASC_KEY_ID }}.p8 \
+            -authenticationKeyID ${{ env.ASC_KEY_ID }} \
+            -authenticationKeyIssuerID ${{ env.ASC_ISSUER_ID }}
