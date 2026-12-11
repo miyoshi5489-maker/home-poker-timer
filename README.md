@@ -1,4 +1,4 @@
-# お家でポーカータイマー / Home Poker Timer
+# Home Poker Timer
 
 家ポーカー用のブラインドタイマー（iPhone・iPad、横向き）。
 

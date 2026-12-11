@@ -1,4 +1,4 @@
-# お家でポーカータイマー：App Store Connect へ自動で組み立て・提出する
+# Home Poker Timer：App Store Connect へ自動で組み立て・提出する
 # 必要なシークレット：APPLE_TEAM_ID / ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8
 name: iOS build & upload
 # 鍵（シークレット）を登録するまでは手動実行のみ

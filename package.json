@@ -2,7 +2,7 @@
   "name": "home-poker-timer",
   "version": "1.0.0",
   "private": true,
-  "description": "お家でポーカータイマー / Home Poker Timer",
+  "description": "Home Poker Timer",
   "scripts": {
     "sync": "npx cap sync ios"
   },

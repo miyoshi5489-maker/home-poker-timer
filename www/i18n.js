@@ -1,4 +1,4 @@
-/* お家でポーカータイマー — 言語の切り替え（日本語 / English） */
+/* Home Poker Timer — 言語の切り替え（日本語 / English） */
 (function(){
   var KEY='pokerBlindTimer.v1', pref='auto';
   try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.lang)pref=s.lang;}catch(e){}
@@ -56,7 +56,7 @@
 '⏱ 今は':'⏱ Now in ','時間制':'timed mode','です。各レベルの「分・秒」の時間でブラインドが上がります。':'. Blinds go up after each level’s minutes and seconds.',
 '＋ レベル追加':'+ Add level','＋ ブレイク追加':'+ Add break','全レベルの時間を一括変更':'Set all level lengths','初期構成に戻す':'Restore default',
 '各行の「＋」でその下にレベルを挿入。「＋レベル追加」は最後に直前の2倍で追加。時間は分＋秒でレベルごとに設定できます。アンティ0は「—」表示。キーボード：Space＝スタート/停止、←→＝レベル移動、↑↓＝±1分、F＝全画面':'“+” on a row inserts a level below it. “+ Add level” adds one at the end, doubled. Ante 0 shows “—”. Keyboard: Space = start/stop, ←→ = level, ↑↓ = ±1 min, F = fullscreen.',
-'お家でポーカータイマー':'Home Poker Timer'
+'Home Poker Timer':'Home Poker Timer'
   };
   function tr(root){
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];
