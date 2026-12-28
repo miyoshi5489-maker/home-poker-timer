@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Poker Timer">
-<meta name="theme-color" content="#03111d">
+<meta name="theme-color" content="#000306">
 <title>Home Poker Timer</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="i18n.js"></script>
@@ -275,11 +275,108 @@ body.native #bFs{display:none}
   .hint{margin-left:0}
   .stage{width:100%}
 }
+/* ===== HACKER THEME（黒い端末×青く光る文字） ===== */
+:root{
+  --bg1:#020a12; --bg2:#01060c; --bg3:#000307;
+  --line:rgba(64,200,255,.55); --dim:rgba(120,210,255,.45);
+  --text:#bfeaff; --accent:#2ad4ff; --warn:#ff4d6a; --gold:#ffd35a;
+  --mono:ui-monospace,'SF Mono','Menlo','Consolas',monospace;
+  --glow:0 0 .6cqw rgba(42,212,255,.75),0 0 1.8cqw rgba(42,212,255,.35);
+}
+html,body{background:#000306}
+.stage{
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(20,120,200,.22), transparent 65%),
+    linear-gradient(rgba(42,212,255,.05) 1px,transparent 1px) 0 0/3.2cqw 3.2cqw,
+    linear-gradient(90deg,rgba(42,212,255,.05) 1px,transparent 1px) 0 0/3.2cqw 3.2cqw,
+    #01070d;
+  border-radius:2px;
+  box-shadow:0 0 0 1px rgba(42,212,255,.35),0 0 40px rgba(42,212,255,.12),0 20px 60px rgba(0,0,0,.8);
+}
+.stage::before{ /* 走査線 */
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);z-index:3}
+.stage::after{ /* 上から下へ流れる光の帯 */
+  content:"";position:absolute;left:0;right:0;top:-20%;height:20%;pointer-events:none;z-index:3;
+  background:linear-gradient(180deg,transparent,rgba(42,212,255,.06),transparent);
+  animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:translateY(600%)}}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.watermark{display:none}
+.lbl,.val,.lvl,.title,.time,.mini span,.state,.brand .b1,.brand .b2,.cuT,.cuS,.cuN,.cuX{font-family:var(--mono)}
+.box{border:.12cqw solid var(--line);background:rgba(1,10,18,.55);box-shadow:inset 0 0 2cqw rgba(42,212,255,.06)}
+.box::before,.box::after{content:"";position:absolute;width:1.6cqw;height:1.6cqw;pointer-events:none;border:.3cqw solid var(--accent);filter:drop-shadow(0 0 .4cqw var(--accent))}
+.box::before{top:-.25cqw;left:-.25cqw;border-right:none;border-bottom:none}
+.box::after{bottom:-.25cqw;right:-.25cqw;border-left:none;border-top:none}
+.info>div+div{border-top:.12cqw dashed var(--line)}
+.bottom>div+div{border-left:.12cqw dashed var(--line)}
+.lbl{color:var(--accent);opacity:.85;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.lbl::before{content:"> ";opacity:.6}
+.val{color:#e6f8ff;text-shadow:var(--glow);font-weight:700;letter-spacing:0}
+.lvl{color:var(--accent);text-shadow:var(--glow);letter-spacing:.14em}
+.lvl::before{content:"[ ";opacity:.6}.lvl::after{content:" ]";opacity:.6}
+.blk .lbl{font-size:1.9cqw}.nxt .lbl{font-size:1.8cqw}.bottom .lbl{font-size:1.8cqw}
+.title{font-size:1.9cqw;color:var(--accent);letter-spacing:.14em;font-weight:600}
+.time{font-size:8.6cqw;color:#eafaff;letter-spacing:-.03em;text-shadow:0 0 .8cqw rgba(42,212,255,.9),0 0 2.6cqw rgba(42,212,255,.45)}
+.time.long{font-size:6.6cqw}
+.stage.orb .time{font-size:10.4cqw}
+.time::after{content:"_";color:var(--accent);animation:cur 1s steps(1) infinite;margin-left:-.1em}
+@keyframes cur{50%{opacity:0}}
+.stage.urgent .time{color:#ffd0d8;text-shadow:0 0 .8cqw rgba(255,77,106,.9),0 0 2.6cqw rgba(255,77,106,.5)}
+.mini{opacity:.55}.mini svg path:first-child{fill:var(--accent)}.mini svg path+path{fill:#01070d}
+.mini span{letter-spacing:.3em;color:var(--accent)}
+.state{font-family:var(--mono);border-radius:2px;letter-spacing:.35em;color:var(--gold);border-color:rgba(255,211,90,.6);background:rgba(255,211,90,.06)}
+.state.sd{border-radius:2px;background:var(--warn);border-color:var(--warn)}
+.dial svg.ring circle:first-of-type{fill:rgba(1,14,26,.7)}
+#g stop:first-child{stop-color:#7ff0ff}#g stop:last-child{stop-color:#0a8fd8}
+#arc{filter:drop-shadow(0 0 3px rgba(42,212,255,.9))}
+#dots{stroke:rgba(42,212,255,.28)}
+.hg{filter:drop-shadow(0 0 1cqw rgba(42,212,255,.25))}
+.pm{font-family:var(--mono);border-radius:2px;border-color:var(--line);background:rgba(42,212,255,.08);color:var(--accent)}
+.pl .slash{color:var(--accent);text-shadow:var(--glow)}
+.tiny{font-family:var(--mono);color:var(--accent)}
+.pl .val{font-size:5.6cqw}
+/* 下のボタン */
+.cbtn{border-radius:3px;background:rgba(2,16,28,.9);border:1px solid rgba(42,212,255,.35);color:#9fe6ff;font-family:var(--mono);letter-spacing:.04em}
+@media (hover:hover){.cbtn:hover{background:rgba(42,212,255,.12)}}
+.cbtn.play{background:rgba(42,212,255,.16);color:#eafaff;border:1px solid var(--accent);box-shadow:0 0 14px rgba(42,212,255,.45),inset 0 0 12px rgba(42,212,255,.25);text-shadow:0 0 6px rgba(42,212,255,.9)}
+.cbtn.play:hover{background:rgba(42,212,255,.24)}
+.cbtn.hp{background:rgba(255,211,90,.14);color:#fff3c8;border:1px solid var(--gold);box-shadow:0 0 14px rgba(255,211,90,.35)}
+.modesw{border-radius:4px;background:rgba(2,16,28,.9);border-color:rgba(42,212,255,.3)}
+.modesw button{border-radius:2px;font-family:var(--mono);color:#6fb7d6}
+.modesw button.on{background:rgba(42,212,255,.2);color:#eafaff;box-shadow:inset 0 0 0 1px var(--accent)}
+.sep{background:rgba(42,212,255,.25)}
+/* 設定画面 */
+.modal{background:rgba(0,4,8,.8)}
+.sheet{background:#020b14;border:1px solid rgba(42,212,255,.45);border-radius:4px;box-shadow:0 0 30px rgba(42,212,255,.15),0 30px 80px rgba(0,0,0,.8)}
+.shead{border-bottom:1px dashed rgba(42,212,255,.3)}
+.tab{border-radius:2px;font-family:var(--mono);color:#6fb7d6}
+.tab.on{background:rgba(42,212,255,.14);color:#eafaff;box-shadow:inset 0 -2px 0 var(--accent)}
+th{background:#020b14}
+input[type=text],input[type=number]{background:#000a12;border-color:rgba(42,212,255,.3);border-radius:2px;font-family:var(--mono);color:#dff6ff}
+.gsec{font-family:var(--mono);letter-spacing:.1em}.gsec::before{content:"// ";opacity:.6}
+.btn2,.chips button,.seg button,.pat,.mbBtns button,.mcard,.mbig,.gsum,.rec,.recOut,.ctot,.mnote,.go,.del,.ins,.close{border-radius:3px}
+.btn2.pri{background:rgba(42,212,255,.2);color:#eafaff;box-shadow:inset 0 0 0 1px var(--accent)}
+.pat,.chips button,.seg button{background:rgba(42,212,255,.04)}
+.toast{background:rgba(0,10,18,.96);border-color:var(--accent);border-radius:3px;font-family:var(--mono);color:#bfeaff;box-shadow:0 0 16px rgba(42,212,255,.3)}
+.lvl{flex-direction:row !important;gap:.6em;white-space:nowrap;letter-spacing:.06em;font-size:2.5cqw;padding:1cqw 0 !important}
+.nxt .val{line-height:1.12;font-weight:600}
+.time::after{content:none}
+.state{animation:cur 1.4s steps(1) infinite}
+.dial svg.ring circle:nth-of-type(2){stroke:rgba(42,212,255,.55)}
+#metal stop:nth-child(1){stop-color:#9fe9ff}#metal stop:nth-child(2){stop-color:#2a7fa8}#metal stop:nth-child(3){stop-color:#0d3a52}
+/* 起動演出 */
+#boot{position:fixed;inset:0;z-index:100;background:#000306;display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--accent);transition:opacity .45s}
+#boot.off{opacity:0;pointer-events:none}
+#boot pre{font-size:clamp(11px,2.2vw,18px);line-height:1.7;text-shadow:0 0 8px rgba(42,212,255,.7);white-space:pre;min-width:22em}
+#boot .ok{color:#7dffc0}
+.cbtn svg{flex:none}
+@media (orientation:landscape) and (max-height:540px){.cbtn{font-size:11px;letter-spacing:0;gap:4px}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="stage" id="stage">
+    <canvas id="rain"></canvas>
     <svg class="watermark" viewBox="0 0 100 100"><path d="M50 2 L96 82 L4 82 Z" fill="none" stroke="#fff" stroke-width="2"/><path d="M50 30 L78 80 L22 80 Z" fill="#fff" opacity=".5"/></svg>
     <div class="board">
       <!-- left -->
@@ -659,7 +756,7 @@ function render(full){
   $('bPlay').innerHTML=S.running
     ?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>'+T('一時停止','Pause')+'</span>'
     :'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span>'+T('スタート','Start')+'</span>';
-  requestAnimationFrame(()=>{fit($('blinds'),4.6);fit($('ante'),4.6);fit($('next'),2.9);fit($('avg'),4.2);fit($('nbreak'),4.2);});
+  requestAnimationFrame(()=>{fit($('blinds'),4.6);fit($('ante'),4.6);fit($('next'),2.3);fit($('avg'),4.2);fit($('nbreak'),4.2);});
   if(document.title!==t) document.title=`${t} · ${$('lvl').textContent}`;
 }
 
@@ -979,6 +1076,26 @@ function drawChip(){const set=curSet();
 window.addEventListener('resize',()=>render(true));
 if(document.fonts)document.fonts.ready.then(()=>render(true));
 render(true);
+})();
+</script>
+<div id="boot"><pre id="bootTx"></pre></div>
+<script>
+/* 起動演出と背景の流れる文字 */
+(function(){
+  const b=document.getElementById('boot'),tx=document.getElementById('bootTx');
+  const L=['> CONNECTING TO TABLE ......','> LOADING BLIND STRUCTURE ...','> SYNC CLOCK ...............','<span class="ok">> ACCESS GRANTED</span>'];
+  let i=0,done=false;
+  const end=()=>{if(done)return;done=true;b.classList.add('off');setTimeout(()=>b.remove(),500);};
+  b.addEventListener('pointerdown',end);
+  (function step(){if(done)return;if(i<L.length){tx.innerHTML+=(i?'\n':'')+L[i++];setTimeout(step,230);}else setTimeout(end,380);})();
+  const c=document.getElementById('rain');if(!c)return;const x=c.getContext('2d');
+  const CH='0123456789ABCDEF♠♥♦♣';let W,H,fs,cols,drops;
+  function size(){const r=c.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);W=c.width=Math.max(1,r.width*d);H=c.height=Math.max(1,r.height*d);fs=Math.max(10,W/70);cols=Math.ceil(W/fs);drops=Array.from({length:cols},()=>Math.random()*H/fs);}
+  size();window.addEventListener('resize',size);
+  function draw(){x.fillStyle='rgba(1,7,13,.16)';x.fillRect(0,0,W,H);x.font=fs+'px Menlo,monospace';
+    for(let k=0;k<cols;k++){const y=drops[k]*fs;x.fillStyle=Math.random()<.04?'#e6fbff':'#1fb8f0';x.fillText(CH[(Math.random()*CH.length)|0],k*fs,y);
+      if(y>H&&Math.random()>.97)drops[k]=0;drops[k]+=.5;}}
+  setInterval(()=>{if(!document.hidden)draw();},90);
 })();
 </script>
 </body>
